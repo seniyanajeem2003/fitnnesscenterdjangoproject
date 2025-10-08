@@ -1,0 +1,14 @@
+{% extends 'layout/app-layout.html' %}
+{% block content %}
+<h2>Weight Difference</h2>
+<form method="POST">
+    {% csrf_token %}
+  Start: <input type="date" id="start_date" name="start_date" style="width: 150px; padding: 5px;">
+  End: <input type="date" id="end_date" name="end_date" style="width: 150px; padding: 5px;">
+  <button type="submit">Check</button>
+</form>
+
+{% if diff is not None %}
+  <p>Weight change between {{ start }} and {{ end }} : {{ diff }} kg</p>
+{% endif %}
+{% endblock %}

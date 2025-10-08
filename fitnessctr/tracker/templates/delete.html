@@ -1,0 +1,16 @@
+{% extends 'layout/app-layout.html'%}
+{%block content%}
+
+<form method="POST" action="">
+   {% csrf_token %}
+    <p>Are you sure you want to delete the entry:
+       <strong>{{ weight_entry.weight }} kg on {{ weight_entry.date_added }}</strong>?</p>
+
+    <input type="submit" value="Confirm Delete"
+        style="padding:6px 12px;  border:none; border-radius:5px; width:120px;  text-decoration:none; "><br><br>
+
+    <a href="{% url 'weight_list' %}"
+        style="padding:6px 12px; background-color:#bdc3c7; color:black; border-radius:5px; text-decoration:none; ">
+        Cancel</a>
+</form>
+{% endblock %}

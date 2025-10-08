@@ -1,0 +1,17 @@
+{% extends 'layout/app-layout.html' %}
+{% block content %}
+
+<h2>Add Weight</h2>
+
+<form method="POST">
+    {% csrf_token %}
+    <div class="form-group">
+        <label for="weight">Weight (kg): </label>
+        <input type="number" id="weight" name="weight" placeholder="Enter your weight" required style="width:150px; padding:5px;">
+    </div>
+    <br>
+    <button type="submit" style="padding:5px 20px; border-radius:5px; background-color:#0077b6; color:white; ">Add</button>
+</form>
+
+{% endblock %}
+

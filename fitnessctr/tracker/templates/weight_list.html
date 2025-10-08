@@ -1,0 +1,37 @@
+{% extends 'layout/app-layout.html' %}
+{% block content %}
+<h2 style="text-align: center; font-size: xx-large;">Weight Records</h2>
+
+<a class="btn-add" href="{% url 'add_weight' %}">Add New</a><br><br>
+
+<table class="styled-table">
+  <thead>
+    <tr>
+      <th>Date</th>
+      <th>Weight (kg)</th>
+      <th>Edit</th>
+      <th>Delete</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for w in page_obj %}
+    <tr>
+      <td>{{ w.date_added }}</td>
+      <td>{{ w.weight }}</td>
+      <td><a class="btn-edit" href="{% url 'edit_weight' w.id %}">Edit</a></td>
+      <td><a class="btn-delete" href="{% url 'delete_weight' w.id %}">Delete</a></td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<div class="pagination">
+  {% if page_obj.has_previous %}
+    <a href="?page={{ page_obj.previous_page_number }}">Previous</a>
+  {% endif %}
+  <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+  {% if page_obj.has_next %}
+    <a href="?page={{ page_obj.next_page_number }}">Next</a>
+  {% endif %}
+</div>
+{% endblock %}
